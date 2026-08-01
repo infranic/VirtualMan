@@ -118,4 +118,36 @@
       });
     });
   }
+
+  const demoCard = document.querySelector(".demo-card");
+  const demoVideo = document.getElementById("demo-video");
+  const demoAudioToggle = document.getElementById("demo-audio-toggle");
+  const demoAudioState = document.getElementById("demo-audio-state");
+
+  function setDemoAudio(isMuted) {
+    if (!demoCard || !demoVideo || !demoAudioToggle || !demoAudioState) {
+      return;
+    }
+    demoVideo.muted = isMuted;
+    demoAudioToggle.setAttribute("aria-pressed", String(!isMuted));
+    demoAudioToggle.setAttribute("aria-label", isMuted ? "开启视频声音" : "关闭视频声音");
+    demoAudioToggle.title = isMuted ? "开启视频声音" : "关闭视频声音";
+    demoCard.classList.toggle("is-audio-on", !isMuted);
+    demoAudioState.textContent = isMuted ? "静音播放" : "有声播放";
+  }
+
+  if (demoVideo && demoAudioToggle) {
+    setDemoAudio(true);
+    demoAudioToggle.addEventListener("click", async () => {
+      const nextMuted = !demoVideo.muted;
+      setDemoAudio(nextMuted);
+      if (!nextMuted) {
+        try {
+          await demoVideo.play();
+        } catch (error) {
+          setDemoAudio(true);
+        }
+      }
+    });
+  }
 }());

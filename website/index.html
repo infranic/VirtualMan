@@ -100,14 +100,26 @@
 
           <div class="reveal" data-reveal-delay="120">
             <div class="demo-card" aria-label="VirtualMan 数字人口播演示视频">
+              <button class="demo-audio-toggle" type="button" id="demo-audio-toggle" aria-pressed="false" aria-label="开启视频声音" title="开启视频声音">
+                <svg class="demo-audio-icon demo-audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                  <path d="M16 9a4 4 0 0 1 0 6"></path>
+                  <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
+                </svg>
+                <svg class="demo-audio-icon demo-audio-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                  <path d="M16 9a4 4 0 0 1 0 6"></path>
+                  <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
+                </svg>
+              </button>
               <div class="demo-video-frame">
-                <video class="demo-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-digital-human-poster.jpg">
+                <video class="demo-video" id="demo-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-digital-human-poster.jpg">
                   <source src="assets/demo-digital-human.mp4" type="video/mp4">
                 </video>
               </div>
               <div class="demo-meta">
                 <span>数字人演示视频</span>
-                <span>talking-head.mp4 + manifest.json</span>
+                <span id="demo-audio-state">静音播放</span>
               </div>
             </div>
           </div>
