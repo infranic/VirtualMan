@@ -77,9 +77,9 @@
       <section class="section hero" id="hero" data-od-id="hero">
         <div class="container hero-split">
           <div class="hero-copy reveal">
-            <p class="eyebrow">开源数字人口播视频基础设施</p>
-            <h1>把授权的人像与脚本，变成可复现的视频工作流。</h1>
-            <p class="lead">VirtualMan 提供一个 Codex Skill、稳定的 Provider HTTP 契约，以及默认的 Duix-compatible gateway，让数字人口播视频从“手工调用模型”变成可部署、可轮换、可验证的工程流程。</p>
+            <p class="eyebrow">开源数字人口播视频工作流</p>
+            <h1>让数字人口播视频，可部署、可替换、可验收。</h1>
+            <p class="lead">VirtualMan 从授权人像、声音和脚本出发，用 Codex Skill 调度渲染，通过 Provider 契约接入数字人后端，并在成片交付前写入验证结果和 manifest。</p>
             <div class="hero-cta">
               <a class="btn btn-primary nav-cta-icon" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer" aria-label="查看 GitHub 仓库" title="查看 GitHub 仓库">
                 <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -91,53 +91,24 @@
               <a class="btn btn-secondary" href="#quick-start">快速开始 <span aria-hidden="true">↓</span></a>
             </div>
             <div class="tags" aria-label="项目特性">
-              <span class="tag">Apache-2.0 原创代码</span>
-              <span class="tag">HTTP Provider Contract</span>
-              <span class="tag">Duix-compatible Gateway</span>
-              <span class="tag">Quality-gated Output</span>
+              <span class="tag">授权素材优先</span>
+              <span class="tag">Codex Skill</span>
+              <span class="tag">Provider API</span>
+              <span class="tag">成片验收 Manifest</span>
             </div>
           </div>
 
           <div class="reveal" data-reveal-delay="120">
-            <div class="run-card card" aria-label="VirtualMan 渲染流程示意">
-              <div class="run-head">
-                <span class="run-title">talking-head render</span>
-                <span class="pill ok">ready</span>
+            <div class="demo-card" aria-label="VirtualMan 数字人口播演示视频">
+              <div class="demo-video-frame">
+                <video class="demo-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-digital-human-poster.jpg">
+                  <source src="assets/demo-digital-human.mp4" type="video/mp4">
+                </video>
               </div>
-              <ol class="run-flow">
-                <li class="rf ok">
-                  <p class="rf-label">01 · Consent preflight</p>
-                  <p class="rf-body">reference.mp4 + script.txt + authorized voice</p>
-                </li>
-                <li class="rf ok">
-                  <p class="rf-label">02 · Provider handshake</p>
-                  <p class="rf-body">
-                    <span class="chip active">GET /health</span>
-                    <span class="chip">ready: true</span>
-                  </p>
-                </li>
-                <li class="rf">
-                  <p class="rf-label">03 · Render job</p>
-                  <p class="rf-body">
-                    <span class="chip active">duix-gateway</span>
-                    <span class="chip">job polling</span>
-                  </p>
-                </li>
-                <li class="rf">
-                  <p class="rf-label">04 · Quality gates</p>
-                  <p class="rf-body">
-                    <span class="chip">ffprobe</span>
-                    <span class="chip">audio/video streams</span>
-                    <span class="chip">decode check</span>
-                  </p>
-                </li>
-                <li class="rf ok">
-                  <p class="rf-label">05 · Evidence</p>
-                  <p class="rf-body">
-                    <span class="rf-output">talking-head.mp4 + manifest.json<span class="chk">✓</span></span>
-                  </p>
-                </li>
-              </ol>
+              <div class="demo-meta">
+                <span>示意 Demo · 可替换为真实授权成片</span>
+                <span>talking-head.mp4 + manifest.json</span>
+              </div>
             </div>
           </div>
         </div>
