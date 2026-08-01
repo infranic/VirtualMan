@@ -26,13 +26,13 @@ Codex Skill -> provider HTTP contract -> duix-gateway -> TTS / ASR / Duix.Avatar
 
 ## Install the Skill
 
-Install directly with `npx`:
+Once the npm package is published, install directly with `npx`:
 
 ```bash
 npx -y @infranic-org/virtualman-skill install codex
 ```
 
-The installer can also target other agent CLIs:
+The npm installer can also target other agent CLIs:
 
 ```bash
 npx -y @infranic-org/virtualman-skill install claude
