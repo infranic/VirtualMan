@@ -1,8 +1,8 @@
-.PHONY: check skill-check test compose-check install-skill install-skill-copy
+.PHONY: check skill-check test compose-check npm-pack-check install-skill install-skill-copy
 
 PYTHON ?= python3
 
-check: skill-check test compose-check
+check: skill-check test compose-check npm-pack-check
 
 install-skill:
 	sh scripts/install-skill.sh
@@ -20,3 +20,6 @@ test:
 
 compose-check:
 	docker compose --env-file services/duix-gateway/.env.example -f services/duix-gateway/docker-compose.yml config -q
+
+npm-pack-check:
+	npm pack --dry-run >/dev/null

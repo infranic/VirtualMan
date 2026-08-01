@@ -26,14 +26,31 @@ Codex Skill -> provider HTTP contract -> duix-gateway -> TTS / ASR / Duix.Avatar
 
 ## Install the Skill
 
-Clone the repository, then install the Skill with one command:
+Install directly with `npx`:
+
+```bash
+npx -y @infranic-org/virtualman-skill install codex
+```
+
+The installer can also target other agent CLIs:
+
+```bash
+npx -y @infranic-org/virtualman-skill install claude
+npx -y @infranic-org/virtualman-skill install gemini
+npx -y @infranic-org/virtualman-skill install all
+```
+
+Codex and Claude receive the bundled `SKILL.md` skill directory. Gemini receives
+a Gemini CLI extension wrapper plus the same workflow files.
+
+If you have cloned this repository, you can install the Codex skill locally:
 
 ```bash
 make install-skill
 ```
 
-This creates a symlink in `${CODEX_HOME:-$HOME/.codex}/skills`. If you prefer a
-copy instead of a symlink, run `make install-skill-copy`.
+This creates a symlink in `${CODEX_SKILLS_DIR:-$HOME/.agents/skills}`. If you
+prefer a copy instead of a symlink, run `make install-skill-copy`.
 
 Restart Codex if it is already running. Invoke the Skill with
 `$create-digital-human-video`.

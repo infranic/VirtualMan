@@ -5,8 +5,7 @@ skill_name="create-digital-human-video"
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 repo_root=$(CDPATH= cd -- "$script_dir/.." && pwd -P)
 skill_src="$repo_root/skills/$skill_name"
-codex_home="${CODEX_HOME:-${HOME}/.codex}"
-skills_dir="$codex_home/skills"
+skills_dir="${CODEX_SKILLS_DIR:-${AGENTS_HOME:-${HOME}/.agents}/skills}"
 target="$skills_dir/$skill_name"
 mode="link"
 replace="false"
@@ -22,6 +21,10 @@ Options:
   --copy      Copy the Skill instead of creating a symlink.
   --replace   Move an existing target aside before installing.
   -h, --help  Show this help.
+
+Environment:
+  CODEX_SKILLS_DIR  Override the final Codex skills directory.
+  AGENTS_HOME       Override the Codex agents home; defaults to ~/.agents.
 USAGE
 }
 
