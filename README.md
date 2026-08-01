@@ -1,5 +1,7 @@
 # VirtualMan
 
+Project page: [infranic.github.io/VirtualMan](https://infranic.github.io/VirtualMan/)
+
 VirtualMan is an open-source Codex Skill and provider contract for producing
 authorized digital-human talking-head videos. The repository includes a default
 Duix-compatible gateway so the agent workflow and backend evolve together while

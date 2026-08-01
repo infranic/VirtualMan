@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VirtualMan is an open-source Codex Skill and provider contract for authorized digital-human talking-head videos.">
+    <meta name="theme-color" content="#10161a">
+    <title>VirtualMan | Reproducible digital-human video</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="VirtualMan home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>VIRTUALMAN</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="#safety">Safety</a>
+        <a class="nav-github" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Open-source video infrastructure</p>
+          <h1>Make the talking head <em>reproducible.</em></h1>
+          <p class="hero-lede">VirtualMan turns an authorized face, a voice, and a script into a repeatable digital-human video workflow for Codex and your own provider stack.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">View the repository <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#quickstart">Read the quick start <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta" aria-label="Project facts">
+            <span><strong>Apache-2.0</strong> original code</span>
+            <span><strong>HTTP-first</strong> provider contract</span>
+            <span><strong>Quality-gated</strong> output</span>
+          </div>
+        </div>
+
+        <div class="trace-window reveal" aria-label="VirtualMan render trace" data-reveal-delay="120">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>render_trace / talking-head-042</span>
+            <span class="window-status"><b></b> ready</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-heading">
+              <span class="mono-label">RUN 042</span>
+              <span class="trace-time">00:38.21</span>
+            </div>
+            <div class="wave-grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <ol class="trace-list">
+              <li class="trace-item is-done"><span class="trace-icon">01</span><span><b>Input preflight</b><small>avatar.mp4 + script.txt</small></span><strong>done</strong></li>
+              <li class="trace-item is-done"><span class="trace-icon">02</span><span><b>Provider handshake</b><small>duix-gateway / 8787</small></span><strong>done</strong></li>
+              <li class="trace-item is-live"><span class="trace-icon">03</span><span><b>Talking-head render</b><small>job: 7c3b-19e2</small></span><strong>live</strong></li>
+              <li class="trace-item"><span class="trace-icon">04</span><span><b>Quality gates</b><small>audio / frame / duration</small></span><strong>queued</strong></li>
+            </ol>
+            <div class="trace-footer"><span>manifest.json</span><span>provider: duix-compatible</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signal-band" aria-label="Project positioning">
+        <div class="section-shell signal-inner">
+          <span class="signal-kicker">One workflow. Swappable providers.</span>
+          <span class="signal-line" aria-hidden="true"></span>
+          <span class="signal-copy">Keep the agent flow stable while the model stack evolves underneath.</span>
+        </div>
+      </section>
+
+      <section id="workflow" class="section-shell content-section">
+        <div class="section-intro reveal">
+          <p class="eyebrow">The shape of the system</p>
+          <h2>A production-minded path from input to deliverable.</h2>
+          <p>Every stage has a contract, a failure condition, and a record in the final manifest. That makes the workflow inspectable instead of magical.</p>
+        </div>
+        <div class="workflow-line reveal" data-reveal-delay="100">
+          <article class="workflow-step">
+            <span class="step-number">01</span>
+            <h3>Prepare</h3>
+            <p>Check the authorized face, voice, media formats, and available services before a render starts.</p>
+            <span class="step-tag">preflight</span>
+          </article>
+          <article class="workflow-step workflow-step-accent">
+            <span class="step-number">02</span>
+            <h3>Drive</h3>
+            <p>Send text or audio through a stable provider API without coupling the Skill to one model.</p>
+            <span class="step-tag">provider api</span>
+          </article>
+          <article class="workflow-step">
+            <span class="step-number">03</span>
+            <h3>Validate</h3>
+            <p>Verify that the finished video decodes, carries audio, matches timing, and ships with a manifest.</p>
+            <span class="step-tag">quality gate</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="capability-section">
+        <div class="section-shell capability-grid">
+          <div class="capability-lead reveal">
+            <p class="eyebrow">Built for changing stacks</p>
+            <h2>Keep your creative workflow. Change the engine.</h2>
+            <p>The Skill speaks to a small, explicit contract. The gateway handles auth, job state, result access, and the local deployment boundary.</p>
+          </div>
+          <div class="capability-list reveal" data-reveal-delay="120">
+            <div class="capability-row"><span class="capability-index">A</span><span><b>Codex-native Skill</b><small>Invoke a repeatable workflow from a natural-language task.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
+            <div class="capability-row"><span class="capability-index">B</span><span><b>Provider contract</b><small>Use the bundled Duix-compatible gateway or bring another backend.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
+            <div class="capability-row"><span class="capability-index">C</span><span><b>Output evidence</b><small>Keep hashes, responses, and validation results beside the video.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="section-shell content-section quickstart-section">
+        <div class="quickstart-copy reveal">
+          <p class="eyebrow">First render</p>
+          <h2>From clone to talking head in a few deliberate steps.</h2>
+          <p>Install the Skill, start a local provider, then let the client wait for the finished asset and run its checks.</p>
+          <a class="text-link" href="https://github.com/infranic/VirtualMan#install-the-skill" target="_blank" rel="noreferrer">Open the full README <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="code-block reveal" data-reveal-delay="120">
+          <div class="code-bar"><span>terminal</span><button class="copy-button" type="button" data-copy="copy-command">Copy command</button></div>
+          <pre id="copy-command"><code><span class="code-muted"># install the Skill</span>
+ln -s "$(pwd)/skills/create-digital-human-video" \
+  "${CODEX_HOME:-$HOME/.codex}/skills/create-digital-human-video"
+
+<span class="code-muted"># render and validate</span>
+python3 skills/create-digital-human-video/scripts/render.py \
+  --video reference.mp4 \
+  --text "Hello from VirtualMan" \
+  --output output/talking-head.mp4</code></pre>
+          <span class="copy-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section id="safety" class="safety-section">
+        <div class="section-shell safety-grid">
+          <div class="safety-label reveal"><span class="safety-mark">!</span><span>Responsible by default</span></div>
+          <div class="safety-copy reveal" data-reveal-delay="100">
+            <h2>Use faces and voices with affirmative authorization. Disclose synthetic media where it could be mistaken for authentic footage.</h2>
+            <p>VirtualMan's code is Apache-2.0. The optional Duix backend, model weights, images, fonts, and source media remain under their own terms.</p>
+            <a class="text-link" href="https://github.com/infranic/VirtualMan/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noreferrer">Read the third-party notices <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-inner">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>VIRTUALMAN</span></a>
+        <span>Open infrastructure for authorized digital-human video.</span>
+        <a href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">github.com/infranic/VirtualMan ↗</a>
+      </div>
+    </footer>
+    <script src="script.js" defer></script>
+  </body>
+</html>
