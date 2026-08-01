@@ -1,0 +1,4 @@
+interface:
+  display_name: "数字人短视频制作"
+  short_description: "从授权人物素材和文案生成、轮询并验收数字人口播短视频"
+  default_prompt: "Use $create-digital-human-video to generate and validate a vertical digital-human short video."

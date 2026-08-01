@@ -1,0 +1,15 @@
+VirtualMan
+Copyright 2026 infranic
+
+This repository provides an Apache-2.0-licensed Skill, API gateway, and client.
+It does not relicense or grant redistribution rights for third-party models,
+container images, fonts, voices, avatars, or media.
+
+The default backend integrates with Duix.Avatar. Duix.Avatar is licensed under
+the DUIX.COM Community License, not Apache-2.0. Its license requires attribution
+and may require a commercial license when a product exceeds 1,000 monthly active
+users. Review and accept the current upstream terms before deploying:
+https://github.com/duixcom/Duix-Avatar/blob/main/LICENSE
+
+DUIX.COM is licensed under the DUIX.COM Community License, Copyright (c)
+DUIX.COM Platforms, Inc. All Rights Reserved.

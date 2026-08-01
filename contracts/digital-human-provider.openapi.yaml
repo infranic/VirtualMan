@@ -1,0 +1,124 @@
+openapi: 3.1.0
+info:
+  title: VirtualMan Digital Human Provider API
+  version: 1.0.0
+  description: Asynchronous contract implemented by the default Duix gateway.
+servers:
+  - url: http://127.0.0.1:8787
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Provider dependency readiness.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /jobs/talking-head-from-text:
+    post:
+      operationId: createTalkingHeadFromText
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [text, video]
+              properties:
+                text: {type: string, minLength: 1}
+                video: {type: string, format: binary}
+                code: {type: [string, "null"]}
+                lang: {type: string, default: zh}
+                reference_text: {type: [string, "null"]}
+                chaofen: {type: integer, enum: [0, 1], default: 0}
+                watermark_switch: {type: integer, enum: [0, 1], default: 0}
+                pn: {type: integer, default: 1}
+      responses:
+        "200": {$ref: "#/components/responses/Submitted"}
+  /jobs/talking-head-from-audio:
+    post:
+      operationId: createTalkingHeadFromAudio
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [audio, video]
+              properties:
+                audio: {type: string, format: binary}
+                video: {type: string, format: binary}
+                code: {type: [string, "null"]}
+                chaofen: {type: integer, enum: [0, 1], default: 0}
+                watermark_switch: {type: integer, enum: [0, 1], default: 0}
+                pn: {type: integer, default: 1}
+      responses:
+        "200": {$ref: "#/components/responses/Submitted"}
+  /jobs/{job_id}:
+    get:
+      operationId: getJob
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Upstream state with normalized result fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+  /preview/result/{filename}:
+    get:
+      operationId: downloadResult
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Generated media.
+          content:
+            video/mp4: {schema: {type: string, format: binary}}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  responses:
+    Submitted:
+      description: Job accepted by the upstream service.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Submission"}
+  schemas:
+    Health:
+      type: object
+      required: [status, ready, targets]
+      properties:
+        status: {type: string, enum: [ok, degraded, starting]}
+        ready: {type: boolean}
+        targets:
+          type: object
+          additionalProperties: {type: boolean}
+    Submission:
+      type: object
+      required: [job_id, code, duix]
+      properties:
+        job_id: {type: string}
+        code: {type: string}
+        audio_file: {type: string}
+        video_file: {type: string}
+        duix: {type: object, additionalProperties: true}
+    Job:
+      type: object
+      required: [job_id, duix]
+      properties:
+        job_id: {type: string}
+        duix: {type: object, additionalProperties: true}
+        result_file: {type: [string, "null"]}
+        result_url: {type: [string, "null"]}

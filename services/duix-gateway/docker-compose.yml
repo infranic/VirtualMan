@@ -1,0 +1,84 @@
+name: duix-local-service
+
+networks:
+  duix_network:
+    driver: bridge
+
+services:
+  duix-avatar-tts:
+    image: guiji2025/fish-speech-ziming
+    container_name: duix-avatar-tts
+    restart: unless-stopped
+    gpus: all
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,graphics,utility,video,display
+    ports:
+      - "127.0.0.1:${TTS_HOST_PORT:-18180}:8080"
+    volumes:
+      - ${DUIX_DATA_DIR:-./data}/voice/data:/code/data
+    command: /bin/bash -c "/opt/conda/envs/python310/bin/python3 tools/api_server.py --listen 0.0.0.0:8080"
+    networks:
+      - duix_network
+
+  duix-avatar-asr:
+    image: guiji2025/fun-asr
+    container_name: duix-avatar-asr
+    restart: unless-stopped
+    gpus: all
+    privileged: true
+    working_dir: /workspace/FunASR/runtime
+    ports:
+      - "127.0.0.1:${ASR_HOST_PORT:-10095}:10095"
+    command: sh /run.sh
+    networks:
+      - duix_network
+
+  duix-avatar-gen-video:
+    image: guiji2025/duix.avatar
+    container_name: duix-avatar-gen-video
+    restart: unless-stopped
+    gpus: all
+    privileged: true
+    volumes:
+      - ${DUIX_DATA_DIR:-./data}/face2face:/code/data
+    environment:
+      PYTORCH_CUDA_ALLOC_CONF: max_split_size_mb:512
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,graphics,utility,video,display
+    shm_size: "8g"
+    ports:
+      - "127.0.0.1:${F2F_HOST_PORT:-8383}:8383"
+    command: python /code/app_local.py
+    networks:
+      - duix_network
+
+  duix-gateway:
+    build:
+      context: ./gateway
+    container_name: duix-gateway
+    restart: unless-stopped
+    environment:
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN}
+      TTS_URL: http://duix-avatar-tts:8080
+      F2F_URL: http://duix-avatar-gen-video:8383
+      ASR_URL: http://duix-avatar-asr:10095
+      DUIX_TEMP_DIR: /duix-data/face2face/temp
+      DUIX_RESULT_DIR: /duix-data/face2face/result
+      VOICE_ORIGIN_DIR: /duix-data/voice/data/origin_audio
+      TTS_ORIGIN_AUDIO_PREFIX: origin_audio
+      MAX_AUDIO_DOWNLOAD_MB: ${MAX_AUDIO_DOWNLOAD_MB:-100}
+      MAX_VIDEO_DOWNLOAD_MB: ${MAX_VIDEO_DOWNLOAD_MB:-500}
+      PUBLIC_RESULTS: ${PUBLIC_RESULTS:-false}
+    volumes:
+      - ${DUIX_DATA_DIR:-./data}/face2face/temp:/duix-data/face2face/temp
+      - ${DUIX_DATA_DIR:-./data}/face2face/result:/duix-data/face2face/result
+      - ${DUIX_DATA_DIR:-./data}/voice/data/origin_audio:/duix-data/voice/data/origin_audio
+    ports:
+      - "0.0.0.0:${GATEWAY_PORT:-8787}:8080"
+    depends_on:
+      - duix-avatar-tts
+      - duix-avatar-asr
+      - duix-avatar-gen-video
+    networks:
+      - duix_network

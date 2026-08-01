@@ -1,0 +1,22 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Runtime media and model data
+services/duix-gateway/data/
+input/
+output/
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+*.m4a

@@ -1,0 +1,15 @@
+version: 1
+provider:
+  name: duix-gateway
+  url_env: DUIX_GATEWAY_URL
+  token_env: DUIX_GATEWAY_TOKEN
+input:
+  reference_video: ./input/reference.mp4
+  text_file: ./input/script.txt
+  consent_asserted: true
+output:
+  video: ./output/talking-head.mp4
+  manifest: ./output/manifest.json
+runtime:
+  poll_interval_seconds: 5
+  timeout_seconds: 3600
