@@ -206,8 +206,8 @@
               <div class="step">
                 <span class="step-num num">01</span>
                 <div>
-                  <h3>链接 Codex Skill</h3>
-                  <p>把 <code>skills/create-digital-human-video</code> 安装到你的 Codex skills 目录。</p>
+                  <h3>安装 Codex Skill</h3>
+                  <p>运行 <code>make install-skill</code>，自动安装到你的 Codex skills 目录。</p>
                 </div>
               </div>
               <div class="step">
@@ -237,8 +237,7 @@
 cd VirtualMan
 
 # install the Codex Skill
-ln -s "$(pwd)/skills/create-digital-human-video" \
-  "${CODEX_HOME:-$HOME/.codex}/skills/create-digital-human-video"
+make install-skill
 
 # start the default provider
 cd services/duix-gateway

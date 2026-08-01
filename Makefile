@@ -1,8 +1,14 @@
-.PHONY: check skill-check test compose-check
+.PHONY: check skill-check test compose-check install-skill install-skill-copy
 
 PYTHON ?= python3
 
 check: skill-check test compose-check
+
+install-skill:
+	sh scripts/install-skill.sh
+
+install-skill-copy:
+	sh scripts/install-skill.sh --copy
 
 skill-check:
 	$(PYTHON) scripts/validate_skill.py skills/create-digital-human-video

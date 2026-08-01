@@ -26,12 +26,14 @@ Codex Skill -> provider HTTP contract -> duix-gateway -> TTS / ASR / Duix.Avatar
 
 ## Install the Skill
 
-Clone the repository, then link or copy the Skill into your Codex skills folder:
+Clone the repository, then install the Skill with one command:
 
 ```bash
-ln -s "$(pwd)/skills/create-digital-human-video" \
-  "${CODEX_HOME:-$HOME/.codex}/skills/create-digital-human-video"
+make install-skill
 ```
+
+This creates a symlink in `${CODEX_HOME:-$HOME/.codex}/skills`. If you prefer a
+copy instead of a symlink, run `make install-skill-copy`.
 
 Restart Codex if it is already running. Invoke the Skill with
 `$create-digital-human-video`.
