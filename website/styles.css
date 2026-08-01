@@ -335,15 +335,15 @@ h3 {
 
 .demo-card {
   overflow: hidden;
-  max-width: 610px;
+  width: min(420px, 100%);
   margin-inline: auto;
   border: 1px solid color-mix(in oklch, var(--fg) 16%, transparent);
   border-radius: var(--radius-lg);
   background: color-mix(in oklch, var(--fg) 97%, transparent);
-  box-shadow: 24px 24px 0 color-mix(in oklch, var(--accent) 10%, transparent);
+  box-shadow: 22px 22px 0 color-mix(in oklch, var(--accent) 10%, transparent);
 }
 .demo-video-frame {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   background: color-mix(in oklch, var(--fg) 95%, black);
 }
 .demo-video {
