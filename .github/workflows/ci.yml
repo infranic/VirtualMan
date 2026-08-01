@@ -17,3 +17,4 @@ jobs:
       - run: python scripts/validate_skill.py skills/create-digital-human-video
       - run: python -m py_compile services/duix-gateway/gateway/main.py skills/create-digital-human-video/scripts/*.py
       - run: docker compose --env-file services/duix-gateway/.env.example -f services/duix-gateway/docker-compose.yml config -q
+      - run: npm pack --dry-run
