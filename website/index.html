@@ -1,162 +1,346 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="VirtualMan is an open-source Codex Skill and provider contract for authorized digital-human talking-head videos.">
-    <meta name="theme-color" content="#10161a">
-    <title>VirtualMan | Reproducible digital-human video</title>
+    <meta name="description" content="VirtualMan 是开源的 Codex Skill 和 Provider Contract，用于生成并验证经过授权的数字人口播视频。">
+    <meta name="theme-color" content="#f7f4ec">
+    <link rel="icon" href="data:,">
+    <title>VirtualMan | 可复现的数字人口播视频工作流</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="VirtualMan home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>VIRTUALMAN</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#workflow">Workflow</a>
-        <a href="#quickstart">Quick start</a>
-        <a href="#safety">Safety</a>
-        <a class="nav-github" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+    <a class="skip-link" href="#content">跳到正文</a>
+
+    <header class="topnav" data-od-id="topnav">
+      <div class="container topnav-inner">
+        <a class="brand" href="#hero" aria-label="VirtualMan 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="5" cy="19" r="2.2"></circle>
+              <circle cx="19" cy="5" r="2.2"></circle>
+              <circle cx="17.5" cy="17.5" r="2.2"></circle>
+              <path d="M6.8 17.4 16.8 6.6M7.2 19 15.4 16.8M17.4 7.2l.1 8.2"></path>
+            </svg>
+          </span>
+          <span class="brand-name">VirtualMan</span>
+        </a>
+
+        <nav aria-label="主导航">
+          <a href="#workflow">工作流</a>
+          <a href="#capabilities">能力</a>
+          <a href="#quick-start">快速开始</a>
+          <a href="#safety">安全与许可</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="切换到深色主题">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.4"></circle>
+              <path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+            </svg>
+            <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M15.8 14.8a7.2 7.2 0 1 1-6.6-10.1 6.1 6.1 0 0 0 6.6 10.1Z"></path>
+            </svg>
+          </button>
+          <a class="btn btn-primary nav-cta" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#workflow">工作流</a>
+        <a href="#capabilities">能力</a>
+        <a href="#quick-start">快速开始</a>
+        <a href="#safety">安全与许可</a>
+        <button class="btn btn-secondary theme-toggle-mobile" type="button" id="theme-toggle-mobile" aria-pressed="false" aria-label="切换到深色主题">切换主题</button>
+        <a class="btn btn-primary" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">打开 GitHub</a>
+      </div>
     </header>
 
-    <main id="main">
-      <section class="hero section-shell">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Open-source video infrastructure</p>
-          <h1>Make the talking head <em>reproducible.</em></h1>
-          <p class="hero-lede">VirtualMan turns an authorized face, a voice, and a script into a repeatable digital-human video workflow for Codex and your own provider stack.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">View the repository <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#quickstart">Read the quick start <span aria-hidden="true">↓</span></a>
+    <main id="content">
+      <section class="section hero" id="hero" data-od-id="hero">
+        <div class="container hero-split">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">开源数字人口播视频基础设施</p>
+            <h1>把授权的人像与脚本，变成可复现的视频工作流。</h1>
+            <p class="lead">VirtualMan 提供一个 Codex Skill、稳定的 Provider HTTP 契约，以及默认的 Duix-compatible gateway，让数字人口播视频从“手工调用模型”变成可部署、可轮换、可验证的工程流程。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">查看仓库 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="#quick-start">快速开始 <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="tags" aria-label="项目特性">
+              <span class="tag">Apache-2.0 原创代码</span>
+              <span class="tag">HTTP Provider Contract</span>
+              <span class="tag">Duix-compatible Gateway</span>
+              <span class="tag">Quality-gated Output</span>
+            </div>
           </div>
-          <div class="hero-meta" aria-label="Project facts">
-            <span><strong>Apache-2.0</strong> original code</span>
-            <span><strong>HTTP-first</strong> provider contract</span>
-            <span><strong>Quality-gated</strong> output</span>
-          </div>
-        </div>
 
-        <div class="trace-window reveal" aria-label="VirtualMan render trace" data-reveal-delay="120">
-          <div class="window-chrome">
-            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span>render_trace / talking-head-042</span>
-            <span class="window-status"><b></b> ready</span>
-          </div>
-          <div class="trace-body">
-            <div class="trace-heading">
-              <span class="mono-label">RUN 042</span>
-              <span class="trace-time">00:38.21</span>
+          <div class="reveal" data-reveal-delay="120">
+            <div class="run-card card" aria-label="VirtualMan 渲染流程示意">
+              <div class="run-head">
+                <span class="run-title">talking-head render</span>
+                <span class="pill ok">ready</span>
+              </div>
+              <ol class="run-flow">
+                <li class="rf ok">
+                  <p class="rf-label">01 · Consent preflight</p>
+                  <p class="rf-body">reference.mp4 + script.txt + authorized voice</p>
+                </li>
+                <li class="rf ok">
+                  <p class="rf-label">02 · Provider handshake</p>
+                  <p class="rf-body">
+                    <span class="chip active">GET /health</span>
+                    <span class="chip">ready: true</span>
+                  </p>
+                </li>
+                <li class="rf">
+                  <p class="rf-label">03 · Render job</p>
+                  <p class="rf-body">
+                    <span class="chip active">duix-gateway</span>
+                    <span class="chip">job polling</span>
+                  </p>
+                </li>
+                <li class="rf">
+                  <p class="rf-label">04 · Quality gates</p>
+                  <p class="rf-body">
+                    <span class="chip">ffprobe</span>
+                    <span class="chip">audio/video streams</span>
+                    <span class="chip">decode check</span>
+                  </p>
+                </li>
+                <li class="rf ok">
+                  <p class="rf-label">05 · Evidence</p>
+                  <p class="rf-body">
+                    <span class="rf-output">talking-head.mp4 + manifest.json<span class="chk">✓</span></span>
+                  </p>
+                </li>
+              </ol>
             </div>
-            <div class="wave-grid" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <ol class="trace-list">
-              <li class="trace-item is-done"><span class="trace-icon">01</span><span><b>Input preflight</b><small>avatar.mp4 + script.txt</small></span><strong>done</strong></li>
-              <li class="trace-item is-done"><span class="trace-icon">02</span><span><b>Provider handshake</b><small>duix-gateway / 8787</small></span><strong>done</strong></li>
-              <li class="trace-item is-live"><span class="trace-icon">03</span><span><b>Talking-head render</b><small>job: 7c3b-19e2</small></span><strong>live</strong></li>
-              <li class="trace-item"><span class="trace-icon">04</span><span><b>Quality gates</b><small>audio / frame / duration</small></span><strong>queued</strong></li>
-            </ol>
-            <div class="trace-footer"><span>manifest.json</span><span>provider: duix-compatible</span></div>
           </div>
         </div>
       </section>
 
-      <section class="signal-band" aria-label="Project positioning">
-        <div class="section-shell signal-inner">
-          <span class="signal-kicker">One workflow. Swappable providers.</span>
+      <section class="signal-band" aria-label="项目定位">
+        <div class="container signal-inner">
+          <span class="signal-kicker">Skill · Contract · Gateway · Evidence</span>
           <span class="signal-line" aria-hidden="true"></span>
-          <span class="signal-copy">Keep the agent flow stable while the model stack evolves underneath.</span>
+          <span class="signal-copy">保持智能体工作流稳定，让底层数字人服务可以被替换、部署和审计。</span>
         </div>
       </section>
 
-      <section id="workflow" class="section-shell content-section">
-        <div class="section-intro reveal">
-          <p class="eyebrow">The shape of the system</p>
-          <h2>A production-minded path from input to deliverable.</h2>
-          <p>Every stage has a contract, a failure condition, and a record in the final manifest. That makes the workflow inspectable instead of magical.</p>
-        </div>
-        <div class="workflow-line reveal" data-reveal-delay="100">
-          <article class="workflow-step">
-            <span class="step-number">01</span>
-            <h3>Prepare</h3>
-            <p>Check the authorized face, voice, media formats, and available services before a render starts.</p>
-            <span class="step-tag">preflight</span>
-          </article>
-          <article class="workflow-step workflow-step-accent">
-            <span class="step-number">02</span>
-            <h3>Drive</h3>
-            <p>Send text or audio through a stable provider API without coupling the Skill to one model.</p>
-            <span class="step-tag">provider api</span>
-          </article>
-          <article class="workflow-step">
-            <span class="step-number">03</span>
-            <h3>Validate</h3>
-            <p>Verify that the finished video decodes, carries audio, matches timing, and ships with a manifest.</p>
-            <span class="step-tag">quality gate</span>
-          </article>
+      <section class="section" id="workflow" data-od-id="workflow">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">工作流 · Workflow</p>
+            <h2>从输入素材到成片，每一步都有边界。</h2>
+            <p class="lead">VirtualMan 不声称替你解决所有视觉质量问题。它把授权确认、Provider 调用、异步任务、结果下载和技术验收串成一条可复查的路径。</p>
+          </div>
+          <ol class="flow reveal" data-reveal-delay="100">
+            <li class="flow-step">
+              <span class="flow-num num">01</span>
+              <h3>准备素材</h3>
+              <p>确认人像、声音、脚本和素材拥有明确授权，并在昂贵任务前检查媒体可用性。</p>
+            </li>
+            <li class="flow-step qg">
+              <span class="flow-num num">02</span>
+              <h3>调用 Provider</h3>
+              <p>通过稳定 HTTP 契约提交文本或音频任务，由 gateway 负责鉴权、任务状态和结果访问。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-num num">03</span>
+              <h3>等待结果</h3>
+              <p>持续轮询直到 provider 暴露结果文件，而不是把“提交成功”误报为“渲染完成”。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-num num">04</span>
+              <h3>验收成片</h3>
+              <p>验证容器、音视频流、时长、完整解码和 SHA-256，并把结果写入 manifest。</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="capability-section">
-        <div class="section-shell capability-grid">
+      <section class="section capability-section" id="capabilities" data-od-id="capabilities">
+        <div class="container capability-grid">
           <div class="capability-lead reveal">
-            <p class="eyebrow">Built for changing stacks</p>
-            <h2>Keep your creative workflow. Change the engine.</h2>
-            <p>The Skill speaks to a small, explicit contract. The gateway handles auth, job state, result access, and the local deployment boundary.</p>
+            <p class="eyebrow">核心能力 · Core</p>
+            <h2>把数字人能力包进可维护的开源接口。</h2>
+            <p class="lead">仓库里的三层结构彼此分离：Codex 负责工作流，Provider 契约负责边界，Gateway 负责默认后端部署。</p>
           </div>
           <div class="capability-list reveal" data-reveal-delay="120">
-            <div class="capability-row"><span class="capability-index">A</span><span><b>Codex-native Skill</b><small>Invoke a repeatable workflow from a natural-language task.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
-            <div class="capability-row"><span class="capability-index">B</span><span><b>Provider contract</b><small>Use the bundled Duix-compatible gateway or bring another backend.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
-            <div class="capability-row"><span class="capability-index">C</span><span><b>Output evidence</b><small>Keep hashes, responses, and validation results beside the video.</small></span><span class="capability-arrow" aria-hidden="true">↗</span></div>
+            <div class="capability-row">
+              <span class="capability-index">A</span>
+              <span><b>Codex-native Skill</b><small>从自然语言任务进入可重复的数字人口播视频流程。</small></span>
+              <span class="capability-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">B</span>
+              <span><b>Provider Contract</b><small>OpenAPI 契约定义健康检查、提交、查询和下载接口。</small></span>
+              <span class="capability-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">C</span>
+              <span><b>Duix-compatible Gateway</b><small>默认 FastAPI gateway 支持 token 鉴权、Docker Compose 和本地端口预检。</small></span>
+              <span class="capability-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">D</span>
+              <span><b>Output Evidence</b><small>成片旁保存 job id、provider 响应、输入哈希和验证摘要。</small></span>
+              <span class="capability-arrow" aria-hidden="true">↗</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="quickstart" class="section-shell content-section quickstart-section">
-        <div class="quickstart-copy reveal">
-          <p class="eyebrow">First render</p>
-          <h2>From clone to talking head in a few deliberate steps.</h2>
-          <p>Install the Skill, start a local provider, then let the client wait for the finished asset and run its checks.</p>
-          <a class="text-link" href="https://github.com/infranic/VirtualMan#install-the-skill" target="_blank" rel="noreferrer">Open the full README <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="code-block reveal" data-reveal-delay="120">
-          <div class="code-bar"><span>terminal</span><button class="copy-button" type="button" data-copy="copy-command">Copy command</button></div>
-          <pre id="copy-command"><code><span class="code-muted"># install the Skill</span>
+      <section class="section" id="quick-start" data-od-id="quick-start">
+        <div class="container qs-grid">
+          <div class="quickstart-copy reveal">
+            <p class="eyebrow">快速开始 · Quick start</p>
+            <h2>先安装 Skill，再启动默认 Provider。</h2>
+            <p class="lead">默认后端适合 Linux 或 WSL 环境，需要 NVIDIA GPU、Docker、Docker Compose、NVIDIA Container Toolkit、FFmpeg 和足够的镜像存储空间。</p>
+            <div class="step-list">
+              <div class="step">
+                <span class="step-num num">01</span>
+                <div>
+                  <h3>链接 Codex Skill</h3>
+                  <p>把 <code>skills/create-digital-human-video</code> 安装到你的 Codex skills 目录。</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num num">02</span>
+                <div>
+                  <h3>启动 duix-gateway</h3>
+                  <p>复制 <code>.env</code>，设置 <code>GATEWAY_TOKEN</code>，脚本会先检查端口，不会中断已有进程。</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num num">03</span>
+                <div>
+                  <h3>提交渲染并验证</h3>
+                  <p>客户端会等待任务完成、下载成片、运行技术验证，并输出 manifest。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal" data-reveal-delay="120">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-lang">Bash</span>
+                <button class="copy-btn" type="button" data-copy aria-label="复制快速开始命令">复制代码</button>
+              </div>
+              <pre class="code-body"><code>git clone https://github.com/infranic/VirtualMan.git
+cd VirtualMan
+
+# install the Codex Skill
 ln -s "$(pwd)/skills/create-digital-human-video" \
   "${CODEX_HOME:-$HOME/.codex}/skills/create-digital-human-video"
 
-<span class="code-muted"># render and validate</span>
+# start the default provider
+cd services/duix-gateway
+cp .env.example .env
+# edit .env, set GATEWAY_TOKEN, adjust occupied ports if needed
+./scripts/gpu-check.sh
+./scripts/start.sh
+./scripts/smoke-test.sh
+
+# render from text
+cd ../..
+export DUIX_GATEWAY_URL=http://127.0.0.1:8787
+export DUIX_GATEWAY_TOKEN=your-token
 python3 skills/create-digital-human-video/scripts/render.py \
   --video reference.mp4 \
-  --text "Hello from VirtualMan" \
+  --text "你好，这是一次数字人口播测试。" \
   --output output/talking-head.mp4</code></pre>
-          <span class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+            <div class="qs-links">
+              <a class="btn btn-ghost btn-arrow" href="https://github.com/infranic/VirtualMan#install-the-skill" target="_blank" rel="noreferrer">打开 README</a>
+              <a class="btn btn-ghost btn-arrow" href="https://github.com/infranic/VirtualMan/blob/main/contracts/digital-human-provider.openapi.yaml" target="_blank" rel="noreferrer">查看 Provider API</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="safety" class="safety-section">
-        <div class="section-shell safety-grid">
-          <div class="safety-label reveal"><span class="safety-mark">!</span><span>Responsible by default</span></div>
+      <section class="section safety-section" id="safety" data-od-id="safety">
+        <div class="container safety-grid">
+          <div class="safety-label reveal">
+            <span class="safety-mark" aria-hidden="true">!</span>
+            <span>Responsible by default</span>
+          </div>
           <div class="safety-copy reveal" data-reveal-delay="100">
-            <h2>Use faces and voices with affirmative authorization. Disclose synthetic media where it could be mistaken for authentic footage.</h2>
-            <p>VirtualMan's code is Apache-2.0. The optional Duix backend, model weights, images, fonts, and source media remain under their own terms.</p>
-            <a class="text-link" href="https://github.com/infranic/VirtualMan/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noreferrer">Read the third-party notices <span aria-hidden="true">↗</span></a>
+            <h2>只使用拥有明确授权的人像、声音和脚本。观众可能误认为是真实 footage 时，需要披露合成内容。</h2>
+            <p>VirtualMan 原创代码和文档使用 Apache-2.0。默认 Duix 后端、容器镜像、模型、素材和用户媒体保留各自许可。DUIX.COM Community License 还包含月活超过 1,000 时的商业授权要求。</p>
+            <p>生产部署时请设置强 <code>GATEWAY_TOKEN</code>，保持 <code>PUBLIC_RESULTS=false</code>，不要把原始 TTS、ASR 或 face-to-face 服务端口暴露到 localhost 之外。</p>
+            <div class="safety-actions">
+              <a class="text-link" href="https://github.com/infranic/VirtualMan/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noreferrer">第三方许可说明 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/infranic/VirtualMan/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全策略 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta" data-od-id="cta">
+        <div class="container">
+          <p class="eyebrow reveal">Open source, with clear boundaries</p>
+          <h2 class="reveal" data-reveal-delay="60">让数字人口播视频进入可复查的工程流程。</h2>
+          <p class="lead reveal" data-reveal-delay="100">从 Codex Skill 开始，接上 Provider 契约，再把每一次渲染和验证记录留在成片旁边。</p>
+          <div class="hero-cta reveal" data-reveal-delay="140">
+            <a class="btn btn-primary" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">给项目一个 Star <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#quick-start">复制快速开始</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="section-shell footer-inner">
-        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>VIRTUALMAN</span></a>
-        <span>Open infrastructure for authorized digital-human video.</span>
-        <a href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">github.com/infranic/VirtualMan ↗</a>
+    <footer class="pagefoot" data-od-id="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#hero" aria-label="VirtualMan 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="5" cy="19" r="2.2"></circle>
+                <circle cx="19" cy="5" r="2.2"></circle>
+                <circle cx="17.5" cy="17.5" r="2.2"></circle>
+                <path d="M6.8 17.4 16.8 6.6M7.2 19 15.4 16.8M17.4 7.2l.1 8.2"></path>
+              </svg>
+            </span>
+            <span class="brand-name">VirtualMan</span>
+          </a>
+          <p>开源的 Codex Skill 和 Provider Contract，用于授权数字人口播视频的生成、下载和技术验收。</p>
+          <span class="foot-license">Apache-2.0 for original code. Third-party terms apply.</span>
+        </div>
+        <div class="foot-col">
+          <h4>项目</h4>
+          <a href="https://github.com/infranic/VirtualMan" target="_blank" rel="noreferrer">GitHub 仓库</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">贡献指南</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a>
+        </div>
+        <div class="foot-col">
+          <h4>文档</h4>
+          <a href="https://github.com/infranic/VirtualMan#install-the-skill" target="_blank" rel="noreferrer">安装 Skill</a>
+          <a href="https://github.com/infranic/VirtualMan#deploy-the-default-backend" target="_blank" rel="noreferrer">部署后端</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/contracts/digital-human-provider.openapi.yaml" target="_blank" rel="noreferrer">Provider API</a>
+        </div>
+        <div class="foot-col">
+          <h4>边界</h4>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noreferrer">第三方许可</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全策略</a>
+          <a href="#safety">负责使用</a>
+        </div>
+      </div>
+      <div class="container foot-bottom">
+        <span>© 2026 VirtualMan</span>
+        <span class="meta">可复现、可替换、可验证的数字人视频工作流。</span>
       </div>
     </footer>
+
     <script src="script.js" defer></script>
   </body>
 </html>
