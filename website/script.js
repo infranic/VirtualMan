@@ -121,11 +121,26 @@
 
   const demoCard = document.querySelector(".demo-card");
   const demoVideo = document.getElementById("demo-video");
+  const demoPlayToggle = document.getElementById("demo-play-toggle");
+  const demoProgress = document.getElementById("demo-progress");
   const demoAudioToggle = document.getElementById("demo-audio-toggle");
-  const demoAudioState = document.getElementById("demo-audio-state");
+  const demoVersionLabel = document.getElementById("demo-version-label");
+  const demoVersionButtons = document.querySelectorAll("[data-demo-variant]");
+  const demoVariants = {
+    default: {
+      label: "默认版本",
+      src: "assets/demo-digital-human.mp4",
+      poster: "assets/demo-digital-human-poster.jpg"
+    },
+    cn: {
+      label: "中文版本",
+      src: "assets/demo-digital-human-cn.mp4",
+      poster: "assets/demo-digital-human-cn-poster.jpg"
+    }
+  };
 
   function setDemoAudio(isMuted) {
-    if (!demoCard || !demoVideo || !demoAudioToggle || !demoAudioState) {
+    if (!demoCard || !demoVideo || !demoAudioToggle) {
       return;
     }
     demoVideo.muted = isMuted;
@@ -133,7 +148,62 @@
     demoAudioToggle.setAttribute("aria-label", isMuted ? "开启视频声音" : "关闭视频声音");
     demoAudioToggle.title = isMuted ? "开启视频声音" : "关闭视频声音";
     demoCard.classList.toggle("is-audio-on", !isMuted);
-    demoAudioState.textContent = isMuted ? "静音播放" : "有声播放";
+  }
+
+  function setDemoPlayback(isPaused) {
+    if (!demoCard || !demoPlayToggle) {
+      return;
+    }
+    demoCard.classList.toggle("is-paused", isPaused);
+    demoPlayToggle.setAttribute("aria-label", isPaused ? "播放视频" : "暂停视频");
+    demoPlayToggle.title = isPaused ? "播放视频" : "暂停视频";
+  }
+
+  function setDemoProgress() {
+    if (!demoVideo || !demoProgress || !Number.isFinite(demoVideo.duration) || demoVideo.duration <= 0) {
+      return;
+    }
+    const progress = Math.min(1000, Math.max(0, (demoVideo.currentTime / demoVideo.duration) * 1000));
+    demoProgress.value = String(progress);
+    demoProgress.style.setProperty("--demo-progress", `${progress / 10}%`);
+  }
+
+  async function setDemoVariant(variantName) {
+    const variant = demoVariants[variantName] || demoVariants.default;
+    if (!demoVideo || !demoVersionLabel) {
+      return;
+    }
+
+    const wasMuted = demoVideo.muted;
+    const wasPaused = demoVideo.paused;
+    const source = demoVideo.querySelector("source");
+
+    if (source && source.getAttribute("src") !== variant.src) {
+      source.setAttribute("src", variant.src);
+      demoVideo.poster = variant.poster;
+      demoVideo.load();
+      setDemoProgress();
+    }
+
+    demoVersionLabel.textContent = variant.label;
+    demoVersionButtons.forEach((button) => {
+      const isActive = button.dataset.demoVariant === variantName;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+    setDemoAudio(wasMuted);
+
+    if (!wasPaused) {
+      try {
+        await demoVideo.play();
+        setDemoPlayback(false);
+      } catch (error) {
+        setDemoAudio(true);
+        setDemoPlayback(true);
+      }
+    } else {
+      setDemoPlayback(true);
+    }
   }
 
   if (demoVideo && demoAudioToggle) {
@@ -150,4 +220,40 @@
       }
     });
   }
+
+  if (demoVideo && demoPlayToggle) {
+    setDemoPlayback(demoVideo.paused);
+    demoPlayToggle.addEventListener("click", async () => {
+      if (demoVideo.paused) {
+        try {
+          await demoVideo.play();
+        } catch (error) {
+          setDemoAudio(true);
+        }
+      } else {
+        demoVideo.pause();
+      }
+    });
+    demoVideo.addEventListener("play", () => setDemoPlayback(false));
+    demoVideo.addEventListener("pause", () => setDemoPlayback(true));
+  }
+
+  if (demoVideo && demoProgress) {
+    demoVideo.addEventListener("loadedmetadata", setDemoProgress);
+    demoVideo.addEventListener("timeupdate", setDemoProgress);
+    demoProgress.addEventListener("input", () => {
+      if (!Number.isFinite(demoVideo.duration) || demoVideo.duration <= 0) {
+        return;
+      }
+      const progress = Number(demoProgress.value);
+      demoVideo.currentTime = (progress / 1000) * demoVideo.duration;
+      demoProgress.style.setProperty("--demo-progress", `${progress / 10}%`);
+    });
+  }
+
+  demoVersionButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setDemoVariant(button.dataset.demoVariant || "default");
+    });
+  });
 }());

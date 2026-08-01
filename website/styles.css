@@ -353,45 +353,144 @@ h3 {
   height: 100%;
   object-fit: cover;
 }
-.demo-audio-toggle {
+.demo-version-switch {
   position: absolute;
   top: 14px;
-  right: 14px;
+  left: 14px;
   z-index: 2;
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid color-mix(in oklch, var(--surface) 80%, transparent);
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid color-mix(in oklch, var(--surface) 70%, transparent);
   border-radius: 999px;
   background: color-mix(in oklch, var(--fg) 16%, transparent);
   color: var(--surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.demo-audio-toggle:hover,
-.demo-audio-toggle:focus-visible {
-  background: color-mix(in oklch, var(--fg) 28%, transparent);
+.demo-version-btn {
+  min-width: 48px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in oklch, var(--surface) 74%, transparent);
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.demo-audio-icon {
+.demo-version-btn:hover,
+.demo-version-btn:focus-visible {
+  color: var(--surface);
+}
+.demo-version-btn.is-active {
+  background: color-mix(in oklch, var(--surface) 92%, transparent);
+  color: color-mix(in oklch, var(--fg) 90%, black);
+}
+.demo-control-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid color-mix(in oklch, var(--bg) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--bg) 8%, transparent);
+  color: color-mix(in oklch, var(--bg) 86%, transparent);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.demo-control-btn:hover,
+.demo-control-btn:focus-visible {
+  border-color: color-mix(in oklch, var(--bg) 34%, transparent);
+  background: color-mix(in oklch, var(--bg) 14%, transparent);
+  color: var(--bg);
+}
+.demo-audio-icon,
+.demo-play-icon {
   width: 18px;
   height: 18px;
 }
 .demo-audio-icon-live { display: none; }
 .demo-card.is-audio-on .demo-audio-icon-muted { display: none; }
 .demo-card.is-audio-on .demo-audio-icon-live { display: block; }
+.demo-play-icon-play { display: none; }
+.demo-card.is-paused .demo-play-icon-play { display: block; }
+.demo-card.is-paused .demo-play-icon-pause { display: none; }
 .demo-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-md);
-  min-height: 52px;
-  padding: 0 18px;
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px 14px;
   border-top: 1px solid color-mix(in oklch, var(--bg) 18%, transparent);
   color: color-mix(in oklch, var(--bg) 66%, transparent);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.5;
+}
+.demo-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+.demo-meta-row span:last-child {
+  color: color-mix(in oklch, var(--bg) 86%, transparent);
+}
+.demo-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.demo-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  accent-color: color-mix(in oklch, var(--accent) 86%, white);
+  cursor: pointer;
+}
+.demo-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--accent) 86%, white) 0%,
+    color-mix(in oklch, var(--accent) 86%, white) var(--demo-progress, 0%),
+    color-mix(in oklch, var(--bg) 18%, transparent) var(--demo-progress, 0%),
+    color-mix(in oklch, var(--bg) 18%, transparent) 100%
+  );
+}
+.demo-progress::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.demo-progress::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--bg) 18%, transparent);
+}
+.demo-progress::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--accent) 86%, white);
+}
+.demo-progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .signal-band {

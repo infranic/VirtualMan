@@ -98,26 +98,43 @@
 
           <div class="reveal" data-reveal-delay="120">
             <div class="demo-card" aria-label="VirtualMan 数字人口播演示视频">
-              <button class="demo-audio-toggle" type="button" id="demo-audio-toggle" aria-pressed="false" aria-label="开启视频声音" title="开启视频声音">
-                <svg class="demo-audio-icon demo-audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
-                  <path d="M16 9a4 4 0 0 1 0 6"></path>
-                  <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
-                </svg>
-                <svg class="demo-audio-icon demo-audio-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
-                  <path d="M16 9a4 4 0 0 1 0 6"></path>
-                  <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
-                </svg>
-              </button>
+              <div class="demo-version-switch" aria-label="切换演示视频版本">
+                <button class="demo-version-btn is-active" type="button" data-demo-variant="default" aria-pressed="true">默认</button>
+                <button class="demo-version-btn" type="button" data-demo-variant="cn" aria-pressed="false">中文</button>
+              </div>
               <div class="demo-video-frame">
                 <video class="demo-video" id="demo-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-digital-human-poster.jpg">
                   <source src="assets/demo-digital-human.mp4" type="video/mp4">
                 </video>
               </div>
               <div class="demo-meta">
-                <span>数字人演示视频</span>
-                <span id="demo-audio-state">静音播放</span>
+                <div class="demo-meta-row">
+                  <span>数字人演示视频</span>
+                  <span id="demo-version-label">默认版本</span>
+                </div>
+                <div class="demo-controls" aria-label="演示视频播放控制">
+                  <button class="demo-control-btn demo-play-toggle" type="button" id="demo-play-toggle" aria-label="暂停视频" title="暂停视频">
+                    <svg class="demo-play-icon demo-play-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10-6.5z"></path>
+                    </svg>
+                    <svg class="demo-play-icon demo-play-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+                    </svg>
+                  </button>
+                  <input class="demo-progress" id="demo-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="视频播放进度">
+                  <button class="demo-control-btn demo-audio-toggle" type="button" id="demo-audio-toggle" aria-pressed="false" aria-label="开启视频声音" title="开启视频声音">
+                    <svg class="demo-audio-icon demo-audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                      <path d="m16 10 5 5"></path>
+                      <path d="m21 10-5 5"></path>
+                    </svg>
+                    <svg class="demo-audio-icon demo-audio-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                      <path d="M16 9a4 4 0 0 1 0 6"></path>
+                      <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
