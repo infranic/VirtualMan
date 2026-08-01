@@ -263,6 +263,16 @@ h3 {
 .btn-ghost:focus-visible { color: var(--accent); }
 .btn-arrow::after { content: "→"; transition: transform 0.15s ease; }
 .btn-arrow:hover::after { transform: translateX(3px); }
+.nav-cta-icon {
+  min-width: 54px;
+  justify-content: center;
+  padding-inline: 16px;
+}
+.github-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
 .text-link {
   display: inline-flex;
   align-items: center;
