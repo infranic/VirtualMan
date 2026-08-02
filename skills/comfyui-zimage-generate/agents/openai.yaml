@@ -1,0 +1,4 @@
+interface:
+  display_name: "ComfyUI Z-Image 生图"
+  short_description: "提交并轮询远端 ComfyUI Z-Image 工作流"
+  default_prompt: "Use $comfyui-zimage-generate to submit a ComfyUI Z-Image workflow and download the generated images."

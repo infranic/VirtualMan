@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VirtualMan is a free, high-quality, pluggable open-source digital-human solution for reference video, text or audio driven rendering, provider integration, and traceable outputs.">
+    <meta name="theme-color" content="#f7f4ec">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/virtualman-icon-64.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/virtualman-icon-192.png">
+    <link rel="alternate" hreflang="zh-CN" href="https://infranic.github.io/VirtualMan/">
+    <link rel="alternate" hreflang="en" href="https://infranic.github.io/VirtualMan/en.html">
+    <meta property="og:title" content="VirtualMan">
+    <meta property="og:description" content="Free, high-quality, pluggable, and open-source digital-human solution.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://infranic.github.io/VirtualMan/en.html">
+    <meta property="og:image" content="https://infranic.github.io/VirtualMan/assets/virtualman-logo-source.png">
+    <title>VirtualMan | Free, high-quality, pluggable digital-human solution</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="topnav" data-od-id="topnav">
+      <div class="container topnav-inner">
+        <a class="brand" href="#hero" aria-label="VirtualMan home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/virtualman-logo-512.png" alt="" decoding="async">
+          </span>
+          <span class="brand-name">VirtualMan</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <a href="#workflow">Workflow</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#quick-start">Quick start</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="lang-link" href="index.html" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.4"></circle>
+              <path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+            </svg>
+            <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M15.8 14.8a7.2 7.2 0 1 1-6.6-10.1 6.1 6.1 0 0 0 6.6 10.1Z"></path>
+            </svg>
+          </button>
+          <a class="btn btn-primary nav-cta nav-cta-icon" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
+            <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.88 1.55 2.31 1.1 2.87.84.09-.66.35-1.1.63-1.35-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.02-2.73-.1-.26-.44-1.29.1-2.68 0 0 .84-.28 2.76 1.04a9.4 9.4 0 0 1 5.02 0c1.92-1.32 2.76-1.04 2.76-1.04.54 1.39.2 2.42.1 2.68.64.71 1.02 1.62 1.02 2.73 0 3.91-2.35 4.77-4.58 5.02.36.32.68.95.68 1.92v2.85c0 .26.18.59.69.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <button class="hamburger" type="button" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#workflow">Workflow</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="index.html" hreflang="zh-CN">中文</a>
+        <button class="btn btn-secondary theme-toggle-mobile" type="button" id="theme-toggle-mobile" aria-pressed="false" aria-label="Switch to dark theme">Toggle theme</button>
+        <a class="btn btn-primary nav-cta-icon" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
+          <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.88 1.55 2.31 1.1 2.87.84.09-.66.35-1.1.63-1.35-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.02-2.73-.1-.26-.44-1.29.1-2.68 0 0 .84-.28 2.76 1.04a9.4 9.4 0 0 1 5.02 0c1.92-1.32 2.76-1.04 2.76-1.04.54 1.39.2 2.42.1 2.68.64.71 1.02 1.62 1.02 2.73 0 3.91-2.35 4.77-4.58 5.02.36.32.68.95.68 1.92v2.85c0 .26.18.59.69.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"></path>
+          </svg>
+          <span>Open repository</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="section hero" id="hero" data-od-id="hero">
+        <div class="container hero-split">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">VirtualMan · Open-source Digital Human Stack</p>
+            <h1><span class="hero-emphasis">Free, high-quality, pluggable</span> digital humans.</h1>
+            <p class="lead">An open-source stack with Agent Skill, Provider API, and a default gateway for one shared digital-human workflow across agent environments.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary nav-cta-icon" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noopener noreferrer" aria-label="View GitHub repository" title="View GitHub repository">
+                <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.88 1.55 2.31 1.1 2.87.84.09-.66.35-1.1.63-1.35-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.02-2.73-.1-.26-.44-1.29.1-2.68 0 0 .84-.28 2.76 1.04a9.4 9.4 0 0 1 5.02 0c1.92-1.32 2.76-1.04 2.76-1.04.54 1.39.2 2.42.1 2.68.64.71 1.02 1.62 1.02 2.73 0 3.91-2.35 4.77-4.58 5.02.36.32.68.95.68 1.92v2.85c0 .26.18.59.69.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"></path>
+                </svg>
+                <span>View repository</span>
+              </a>
+              <a class="btn btn-secondary" href="#quick-start">Quick start <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="tags" aria-label="Project highlights">
+              <span class="tag">Open-source and free</span>
+              <span class="tag">High-quality rendering</span>
+              <span class="tag">Pluggable providers</span>
+              <span class="tag">Full digital-human stack</span>
+              <span class="tag">End-to-end workflow</span>
+            </div>
+          </div>
+
+          <div class="reveal" data-reveal-delay="120">
+            <div class="demo-card" aria-label="VirtualMan digital-human demo video">
+              <div class="demo-version-switch" role="group" aria-label="Switch demo video version">
+                <button class="demo-version-btn is-active" type="button" data-demo-variant="default" aria-pressed="true">Default</button>
+                <button class="demo-version-btn" type="button" data-demo-variant="cn" aria-pressed="false">Chinese</button>
+              </div>
+              <div class="demo-video-frame">
+                <video class="demo-video" id="demo-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-digital-human-poster.jpg">
+                  <source src="assets/demo-digital-human.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="demo-meta">
+                <div class="demo-meta-row">
+                  <span>Digital-human demo video</span>
+                  <span id="demo-version-label">Default version</span>
+                </div>
+                <div class="demo-controls" role="group" aria-label="Demo video controls">
+                  <button class="demo-control-btn demo-play-toggle" type="button" id="demo-play-toggle" aria-label="Pause video" title="Pause video">
+                    <svg class="demo-play-icon demo-play-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10-6.5z"></path>
+                    </svg>
+                    <svg class="demo-play-icon demo-play-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+                    </svg>
+                  </button>
+                  <input class="demo-progress" id="demo-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Video progress" aria-valuetext="0 seconds / 0 seconds">
+                  <button class="demo-control-btn demo-audio-toggle" type="button" id="demo-audio-toggle" aria-pressed="false" aria-label="Unmute video" title="Unmute video">
+                    <svg class="demo-audio-icon demo-audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                      <path d="m16 10 5 5"></path>
+                      <path d="m21 10-5 5"></path>
+                    </svg>
+                    <svg class="demo-audio-icon demo-audio-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5 6.5 9H3v6h3.5L11 19z"></path>
+                      <path d="M16 9a4 4 0 0 1 0 6"></path>
+                      <path d="M18.7 6.3a8 8 0 0 1 0 11.4"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signal-band" aria-label="Project positioning">
+        <div class="container signal-inner">
+          <span class="signal-kicker">Skill · API · Gateway · Record</span>
+          <span class="signal-line" aria-hidden="true"></span>
+          <span class="signal-copy">The Agent Skill handles orchestration. Rendering is provided by replaceable Provider backends.</span>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="workflow" data-od-id="workflow">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Workflow</p>
+            <h2>Text mode and audio mode share one generation flow.</h2>
+            <p class="lead">Use a reference video with either a script or continuous speech audio. The client submits the job, polls status, and downloads the result.</p>
+          </div>
+          <div class="workflow-stage reveal" data-reveal-delay="100" data-flow-current="inputs">
+            <div class="workflow-stage-head">
+              <span class="workflow-badge"><i aria-hidden="true"></i> job lifecycle</span>
+              <span class="workflow-stage-note">Reference video + text / audio → MP4 + record</span>
+            </div>
+            <div class="flow-graph" aria-label="VirtualMan workflow from two input combinations to final output">
+              <div class="flow-lane flow-lane-inputs">
+                <span class="flow-lane-label">Inputs</span>
+                <div class="flow-card flow-card-text is-active" data-flow-target="inputs">
+                  <span class="flow-card-kicker">Script driven</span>
+                  <h3>Reference video + script</h3>
+                  <p>Write the script and make the person in the reference video speak new content.</p>
+                  <code>--video + --text</code>
+                </div>
+                <div class="flow-card flow-card-audio is-active" data-flow-target="inputs">
+                  <span class="flow-card-kicker">Audio driven</span>
+                  <h3>Reference video + speech audio</h3>
+                  <p>Use existing speech audio and sync the reference person to that track.</p>
+                  <code>--video + --audio</code>
+                </div>
+              </div>
+
+              <div class="flow-junction" aria-hidden="true">
+                <span></span>
+              </div>
+
+              <div class="flow-lane flow-lane-process">
+                <span class="flow-lane-label">Processing</span>
+                <ol class="flow-process">
+                  <li data-flow-target="submit">
+                    <span class="flow-process-num">01</span>
+                    <div>
+                      <h3>Submit job</h3>
+                      <p>The Skill packages input media into a request, submits it to the Provider API, and records the job ID.</p>
+                    </div>
+                  </li>
+                  <li data-flow-target="poll">
+                    <span class="flow-process-num">02</span>
+                    <div>
+                      <h3>Wait for result</h3>
+                      <p>The client keeps polling until the backend returns a downloadable video file.</p>
+                    </div>
+                  </li>
+                  <li data-flow-target="validate">
+                    <span class="flow-process-num">03</span>
+                    <div>
+                      <h3>Validate file</h3>
+                      <p>Validate decoding, audio and video streams, duration, and SHA-256.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="flow-junction flow-junction-result" aria-hidden="true">
+                <span></span>
+              </div>
+
+              <div class="flow-lane flow-lane-result">
+                <span class="flow-lane-label">Outputs</span>
+                <div class="flow-result-card" data-flow-target="result">
+                  <span class="flow-result-mark" aria-hidden="true">✓</span>
+                  <h3>MP4 + task record</h3>
+                  <p>Outputs an MP4 video and saves a task record automatically. Most users only need the video; the record is for troubleshooting.</p>
+                  <div class="flow-result-files" aria-label="Output files">
+                    <span>talking-head.mp4</span>
+                    <span>task record</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture-section" id="architecture" data-od-id="architecture">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Architecture</p>
+            <h2>Decouple agents from digital-human runtimes through the Provider API.</h2>
+            <p class="lead">The Skill calls a stable HTTP contract. duix-gateway is the default implementation, and any compatible digital-human backend can replace it.</p>
+          </div>
+
+          <div class="architecture-lab reveal" data-reveal-delay="120" data-arch-current="skill">
+            <div class="arch-map" aria-label="VirtualMan layered architecture and call relationship">
+              <div class="arch-map-head">
+                <span class="arch-map-kicker">Interface map</span>
+                <span>Agent orchestration and API live above gateway and rendering services.</span>
+              </div>
+
+              <div class="arch-plane arch-plane-contract">
+                <div class="arch-plane-label">
+                  <span>Agent side</span>
+                  <small>The Skill calls the backend through an API and does not depend on a specific agent or runtime</small>
+                </div>
+                <div class="arch-boundary-row" role="tablist" aria-label="Inspect VirtualMan architecture nodes">
+                  <button class="arch-node arch-flow-node is-active" type="button" role="tab" aria-selected="true" data-arch-target="skill">
+                    <span class="arch-node-num">Agent side</span>
+                    <strong>Agent Skill</strong>
+                    <small>Receives tasks and builds Provider requests</small>
+                  </button>
+                  <button class="arch-node arch-flow-node" type="button" role="tab" aria-selected="false" data-arch-target="contract">
+                    <span class="arch-node-num">HTTP contract</span>
+                    <strong>Provider API</strong>
+                    <small>Submit, check status, and download results</small>
+                  </button>
+                  <button class="arch-node arch-flow-node" type="button" role="tab" aria-selected="false" data-arch-target="gateway">
+                    <span class="arch-node-num">Adapter</span>
+                    <strong>duix-gateway</strong>
+                    <small>Adapts the default digital-human backend</small>
+                  </button>
+                  <button class="arch-node arch-flow-node" type="button" role="tab" aria-selected="false" data-arch-target="manifest">
+                    <span class="arch-node-num">Record</span>
+                    <strong>Task record</strong>
+                    <small>Used for troubleshooting and traceability</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-link-field" aria-hidden="true">
+                <span class="arch-drop arch-drop-skill is-active" data-arch-link="skill"></span>
+                <span class="arch-drop arch-drop-contract" data-arch-link="contract"></span>
+                <span class="arch-drop arch-drop-gateway" data-arch-link="gateway"></span>
+                <span class="arch-drop arch-drop-manifest" data-arch-link="manifest"></span>
+                <span class="arch-rail arch-rail-api">stable HTTP API</span>
+                <span class="arch-rail arch-rail-result">mp4 + record</span>
+              </div>
+
+              <div class="arch-plane arch-plane-runtime">
+                <div class="arch-plane-label">
+                  <span>Default backend</span>
+                  <small>The runtime can be replaced while the agent call pattern stays stable</small>
+                </div>
+                <div class="arch-runtime-grid">
+                  <button class="arch-node arch-system-node" type="button" data-arch-target="input">
+                    <span>Input media</span>
+                    <strong>Input media</strong>
+                    <small>Reference video, script, or audio</small>
+                  </button>
+                  <button class="arch-node arch-system-node is-active" type="button" data-arch-target="skill">
+                    <span>Skill client</span>
+                    <strong>Client script</strong>
+                    <small>Submit, wait, download, validate</small>
+                  </button>
+                  <div class="arch-runtime-stack">
+                    <span class="arch-stack-label">Default implementation</span>
+                    <button class="arch-node arch-system-node is-default" type="button" data-arch-target="gateway">
+                      <span>duix-gateway</span>
+                      <strong>Gateway service</strong>
+                      <small>Auth, port checks, result access</small>
+                    </button>
+                    <button class="arch-node arch-system-node" type="button" data-arch-target="backend">
+                      <span>TTS / ASR / Duix.Avatar</span>
+                      <strong>Rendering service</strong>
+                      <small>Voice, lip sync, video frames</small>
+                    </button>
+                  </div>
+                  <button class="arch-node arch-system-node" type="button" data-arch-target="manifest">
+                    <span>Manifest</span>
+                    <strong>Task record</strong>
+                    <small>Responses, hashes, validation summary</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="arch-detail" aria-live="polite">
+              <span class="arch-detail-kicker" id="arch-detail-kicker">Agent Skill</span>
+              <h3 id="arch-detail-title">The Agent Skill orchestrates requests, not model runtime.</h3>
+              <p id="arch-detail-body">It converts input media into Provider requests and manages submit, polling, download, and local validation.</p>
+              <dl class="arch-detail-list">
+                <div>
+                  <dt>Input</dt>
+                  <dd id="arch-detail-input">Reference video, script, or audio</dd>
+                </div>
+                <div>
+                  <dt>Output</dt>
+                  <dd id="arch-detail-output">provider job, video file, task record</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section capability-section" id="capabilities" data-od-id="capabilities">
+        <div class="container capability-grid">
+          <div class="capability-lead reveal">
+            <p class="eyebrow">Core capabilities</p>
+            <h2>Agent orchestration, Provider API, and a default gateway.</h2>
+            <p class="lead">VirtualMan does not include model weights. Its core is the HTTP API that connects Agent Skills with replaceable digital-human runtimes.</p>
+          </div>
+          <div class="capability-list reveal" data-reveal-delay="120">
+            <div class="capability-row">
+              <span class="capability-index">A</span>
+              <span><b>Agent Skill</b><small>Start talking-head generation inside agent environments that support Skills.</small></span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">B</span>
+              <span><b>Provider API</b><small>Submit jobs, check status, and download results through one contract.</small></span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">C</span>
+              <span><b>duix-gateway</b><small>Default gateway with auth, port checks, and Docker Compose deployment.</small></span>
+            </div>
+            <div class="capability-row">
+              <span class="capability-index">D</span>
+              <span><b>Task record</b><small>Each render keeps job ID, input hashes, and validation results for troubleshooting.</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quick-start" data-od-id="quick-start">
+        <div class="container qs-grid">
+          <div class="quickstart-copy reveal">
+            <p class="eyebrow">Quick start</p>
+            <h2>Render your first video in three steps.</h2>
+            <p class="lead">Install the Skill from npm for Codex, Claude, or Gemini. The default backend is best run on Linux or WSL with NVIDIA GPU, Docker, NVIDIA Container Toolkit, and FFmpeg.</p>
+            <div class="step-list">
+              <div class="step">
+                <span class="step-num num">01</span>
+                <div>
+                  <h3>Install the Agent Skill</h3>
+                  <p>Run the npm installer. Replace <code>codex</code> with <code>claude</code>, <code>gemini</code>, or <code>all</code> if needed.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num num">02</span>
+                <div>
+                  <h3>Start duix-gateway</h3>
+                  <p>On a GPU machine, copy <code>.env</code>, set <code>GATEWAY_TOKEN</code>, and start the service.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num num">03</span>
+                <div>
+                  <h3>Render video</h3>
+                  <p>Pass a reference video plus script or audio. The client waits for the backend, then downloads the MP4.</p>
+                </div>
+              </div>
+            </div>
+            <div class="qs-links qs-links-left">
+              <a class="btn btn-secondary" href="https://github.com/infranic/VirtualMan#install-the-agent-skill" target="_blank" rel="noopener noreferrer">Open README</a>
+              <a class="btn btn-secondary" href="https://github.com/infranic/VirtualMan/blob/main/contracts/digital-human-provider.openapi.yaml" target="_blank" rel="noopener noreferrer">View Provider API</a>
+            </div>
+          </div>
+
+          <div class="reveal" data-reveal-delay="120">
+            <div class="quickstart-panel">
+              <div class="quickstart-panel-head">
+                <div>
+                  <span class="quickstart-kicker">3 commands · first video</span>
+                  <h3>First render</h3>
+                </div>
+                <span class="quickstart-status"><i aria-hidden="true"></i> ready</span>
+              </div>
+              <div class="command-list">
+                <div class="command-card" data-command-card>
+                  <div class="command-card-top">
+                    <span class="command-index">01</span>
+                    <span class="command-label">Install</span>
+                    <button class="copy-btn" type="button" data-copy aria-label="Copy Skill install command">Copy</button>
+                  </div>
+                  <code>npx -y @infranic-org/virtualman-skill install codex</code>
+                  <p>This example installs into Codex. <code>claude</code>, <code>gemini</code>, and <code>all</code> are also supported.</p>
+                </div>
+                <div class="command-card" data-command-card>
+                  <div class="command-card-top">
+                    <span class="command-index">02</span>
+                    <span class="command-label">Start gateway</span>
+                    <button class="copy-btn" type="button" data-copy aria-label="Copy Provider start command">Copy</button>
+                  </div>
+                  <code>cp .env.example .env && ./scripts/start.sh</code>
+                  <p>Set <code>GATEWAY_TOKEN</code> first. The start script checks ports before launch.</p>
+                </div>
+                <div class="command-card" data-command-card>
+                  <div class="command-card-top">
+                    <span class="command-index">03</span>
+                    <span class="command-label">Render</span>
+                    <button class="copy-btn" type="button" data-copy aria-label="Copy render command">Copy</button>
+                  </div>
+                  <code>python3 skills/create-digital-human-video/scripts/render.py --video reference.mp4 --text "Hello, this is a VirtualMan talking-head test."</code>
+                  <p>Wait for rendering and download the MP4. The task record is saved next to the result automatically.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta" data-od-id="cta">
+        <div class="container">
+          <p class="eyebrow reveal">Start with one render</p>
+          <h2 class="reveal" data-reveal-delay="60">Render a text-driven talking-head video from one reference clip.</h2>
+          <p class="lead reveal" data-reveal-delay="100">Once the end-to-end path is verified, plug in your own backend, media rules, and validation policy.</p>
+          <div class="hero-cta reveal" data-reveal-delay="140">
+            <a class="btn btn-primary nav-cta-icon" href="https://github.com/infranic/VirtualMan" target="_blank" rel="noopener noreferrer" aria-label="Star the project" title="Star the project">
+              <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.88 1.55 2.31 1.1 2.87.84.09-.66.35-1.1.63-1.35-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.02-2.73-.1-.26-.44-1.29.1-2.68 0 0 .84-.28 2.76 1.04a9.4 9.4 0 0 1 5.02 0c1.92-1.32 2.76-1.04 2.76-1.04.54 1.39.2 2.42.1 2.68.64.71 1.02 1.62 1.02 2.73 0 3.91-2.35 4.77-4.58 5.02.36.32.68.95.68 1.92v2.85c0 .26.18.59.69.48A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"></path>
+              </svg>
+              <span>Star the project</span>
+            </a>
+            <a class="btn btn-secondary" href="#quick-start">Quick start</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pagefoot" data-od-id="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#hero" aria-label="VirtualMan home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/virtualman-logo-512.png" alt="" decoding="async">
+            </span>
+            <span class="brand-name">VirtualMan</span>
+          </a>
+          <p>Generate talking-head videos from reference video plus script or audio, with a traceable record saved next to every result.</p>
+          <span class="foot-license">Apache-2.0 for original code. Third-party terms apply.</span>
+        </div>
+        <div class="foot-col">
+          <h4>Project</h4>
+          <a href="https://github.com/infranic/VirtualMan" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
+        </div>
+        <div class="foot-col">
+          <h4>Docs</h4>
+          <a href="https://github.com/infranic/VirtualMan#install-the-agent-skill" target="_blank" rel="noopener noreferrer">Install Skill</a>
+          <a href="https://github.com/infranic/VirtualMan#deploy-the-default-backend" target="_blank" rel="noopener noreferrer">Deploy backend</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/contracts/digital-human-provider.openapi.yaml" target="_blank" rel="noopener noreferrer">Provider API</a>
+        </div>
+        <div class="foot-col">
+          <h4>Before use</h4>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+          <a href="https://github.com/infranic/VirtualMan/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a>
+        </div>
+      </div>
+      <div class="container foot-bottom">
+        <span>© 2026 Infranic</span>
+        <span class="meta">From source media to final video, with a traceable record.</span>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
